@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SCRIPT ROOM</title>
+</head>
+<body>
+<div class="tsr-hub" id="tsr-hub">
+  <div class="tsr-ambient tsr-orb-one"></div>
+  <div class="tsr-ambient tsr-orb-two"></div>
+  <div class="tsr-ambient tsr-orb-three"></div>
+
+  <div class="tsr-shell">
+    <header class="tsr-header">
+      <a class="tsr-brand" href="#" aria-label="Script Hub">
+        <span class="tsr-brand-icon">T</span>
+        <span>
+          <strong>THE SCRIPT ROOM</strong>
+          <small>ROBLOX SCRIPT COLLECTION</small>
+        </span>
+      </a>
+      <span class="tsr-online"><i></i> LIVE LIBRARY</span>
+    </header>
+
+    <section class="tsr-hero">
+      <div class="tsr-hero-tag"><span>✦</span> THE ULTIMATE SCRIPT COLLECTION</div>
+      <h1>Unlock Your<br><span>Next Experience.</span></h1>
+      <p>Explore, discover, and access your favorite Roblox scripts.</p>
+
+      <div class="tsr-search-box">
+        <span class="tsr-search-symbol">⌕</span>
+        <input class="tsr-search" type="search"
+          placeholder="Search scripts, games..."
+          aria-label="Search scripts">
+        <span class="tsr-search-hint">SEARCH</span>
+      </div>
+
+      <div class="tsr-hero-stats">
+        <div><strong class="tsr-total">0</strong><span>SCRIPTS</span></div>
+        <div><strong class="tsr-game-total">0</strong><span>GAMES</span></div>
+        <div><strong>100%</strong><span>DISCOVERY</span></div>
+      </div>
+    </section>
+
+    <section class="tsr-library">
+      <div class="tsr-section-heading">
+        <div>
+          <span class="tsr-kicker">CURATED COLLECTION</span>
+          <h2>Explore Library <span>✦</span></h2>
+        </div>
+        <span class="tsr-count">0 RESULTS</span>
+      </div>
+
+      <div class="tsr-filters" aria-label="Filter game"></div>
+      <div class="tsr-grid"></div>
+
+      <div class="tsr-empty" hidden>
+        <div>⌕</div>
+        <strong>No scripts found</strong>
+        <p>Try another keyword or category.</p>
+      </div>
+    </section>
+
+    <footer class="tsr-footer">
+      <span>THE SCRIPT ROOM © <span class="tsr-year"></span></span>
+      <span>POWERED BY THE COMMUNITY</span>
+    </footer>
+  </div>
+
+  <div class="tsr-toast" role="status" aria-live="polite">
+    <span class="tsr-toast-icon">✓</span>
+    <span class="tsr-toast-text">Copied!</span>
+  </div>
+</div>
+
+<style>
+.tsr-hub {
+  --tsr-white:#f7f8ff;
+  --tsr-muted:#a3a9bd;
+  --tsr-purple:#a78bfa;
+  --tsr-cyan:#67e8f9;
+  --tsr-green:#6ee7b7;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:100%;
+  max-width:1250px;
+  margin:20px auto;
+  padding:clamp(18px,4vw,45px);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:27px;
+  color:var(--tsr-white);
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(111,80,255,.20),transparent 55%),
+    linear-gradient(145deg,#101020,#0a111b 60%,#0c1519);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  box-sizing:border-box;
+}
+.tsr-hub * {box-sizing:border-box}
+.tsr-hub button,.tsr-hub input {font:inherit}
+.tsr-hub a {text-decoration:none}
+.tsr-ambient {
+  position:absolute;
+  z-index:-1;
+  border-radius:50%;
+  filter:blur(85px);
+  pointer-events:none;
+  opacity:.48;
+  animation:tsr-float 12s ease-in-out infinite alternate;
+}
+.tsr-orb-one {width:330px;height:330px;top:80px;left:-180px;background:#7148ff;}
+.tsr-orb-two {width:360px;height:360px;right:-180px;top:350px;background:#087eaa;animation-delay:-4s;}
+.tsr-orb-three {width:280px;height:280px;bottom:-160px;left:35%;background:#087c65;animation-delay:-7s;}
+@keyframes tsr-float {
+  from {transform:translate3d(0,-15px,0) scale(.95)}
+  to {transform:translate3d(25px,25px,0) scale(1.12)}
+}
+.tsr-shell {position:relative;z-index:1}
+.tsr-header {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;padding-bottom:25px;
+  border-bottom:1px solid rgba(255,255,255,.11);
+}
+.tsr-brand {display:flex;align-items:center;gap:12px;color:white}
+.tsr-brand-icon {
+  width:43px;height:43px;display:grid;place-items:center;
+  border-radius:14px;font-size:20px;font-weight:950;
+  color:#fff;background:linear-gradient(140deg,#a78bfa,#4f8df7);
+  box-shadow:0 0 25px rgba(142,115,255,.35),inset 0 1px rgba(255,255,255,.5);
+}
+.tsr-brand strong {display:block;font-size:13px;letter-spacing:1.4px}
+.tsr-brand small {display:block;margin-top:4px;color:#939ab0;font-size:8px;letter-spacing:1.7px;}
+.tsr-online {
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;border:1px solid rgba(110,231,183,.2);
+  border-radius:30px;background:rgba(110,231,183,.06);
+  color:#a4f4d2;font-size:9px;letter-spacing:1px;
+}
+.tsr-online i {width:7px;height:7px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 12px #6ee7b7;}
+.tsr-hero {padding:68px 0 58px;text-align:center}
+.tsr-hero-tag {
+  display:inline-flex;gap:8px;align-items:center;
+  padding:8px 13px;border:1px solid rgba(167,139,250,.25);
+  border-radius:30px;background:rgba(167,139,250,.09);
+  color:#d2c6ff;font-size:9px;font-weight:800;letter-spacing:1.6px;
+}
+.tsr-hero-tag span {color:#f0abfc}
+.tsr-hero h1 {
+  margin:21px 0 13px;font-size:clamp(39px,7vw,72px);
+  line-height:1.02;letter-spacing:-3.5px;font-weight:950;color:white;
+}
+.tsr-hero h1 span {
+  color:transparent;
+  background:linear-gradient(95deg,#c4b5fd,#67e8f9 55%,#6ee7b7);
+  background-clip:text;-webkit-background-clip:text;
+}
+.tsr-hero p {margin:0 0 28px;color:var(--tsr-muted);font-size:13px}
+.tsr-search-box {
+  width:min(100%,590px);min-height:57px;margin:auto;
+  display:flex;align-items:center;gap:13px;padding:0 17px;
+  border:1px solid rgba(255,255,255,.16);border-radius:15px;
+  background:rgba(255,255,255,.075);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:inset 0 1px rgba(255,255,255,.13),0 15px 45px rgba(0,0,0,.17);
+}
+.tsr-search-symbol {font-size:27px;color:#c4b5fd}
+.tsr-search {
+  flex:1;min-width:0;border:0!important;outline:0!important;
+  background:transparent!important;color:white!important;
+  box-shadow:none!important;font-size:13px!important;
+}
+.tsr-search::placeholder {color:#8991a7}
+.tsr-search-hint {
+  padding:5px 8px;border:1px solid rgba(255,255,255,.12);
+  border-radius:5px;color:#aab2c4;font-size:8px;letter-spacing:1px;
+}
+.tsr-hero-stats {display:flex;justify-content:center;gap:clamp(30px,8vw,85px);margin-top:37px;}
+.tsr-hero-stats div {display:flex;flex-direction:column;gap:5px}
+.tsr-hero-stats strong {font-size:22px;font-weight:900}
+.tsr-hero-stats span {font-size:8px;letter-spacing:1.5px;color:#929bb0}
+.tsr-library {padding-top:5px}
+.tsr-section-heading {display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:23px;}
+.tsr-kicker {font-size:9px;color:#a99aff;font-weight:850;letter-spacing:2px}
+.tsr-section-heading h2 {margin:7px 0 0;font-size:26px;letter-spacing:-.8px;color:white;}
+.tsr-section-heading h2 span {color:#67e8f9}
+.tsr-count {font-size:9px;color:#9aa3b8;letter-spacing:1px}
+.tsr-filters {display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.tsr-filter {
+  border:1px solid rgba(255,255,255,.13);border-radius:30px;
+  padding:9px 15px;background:rgba(255,255,255,.045);
+  color:#b6bfd0;font-size:10px;cursor:pointer;transition:.2s;
+}
+.tsr-filter:hover,.tsr-filter.active {
+  color:white;border-color:rgba(167,139,250,.65);
+  background:linear-gradient(110deg,rgba(139,92,246,.26),rgba(34,211,238,.12));
+  box-shadow:0 0 18px rgba(139,92,246,.13);
+}
+.tsr-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;}
+.tsr-card {
+  position:relative;overflow:hidden;min-width:0;
+  padding:11px;border:1px solid rgba(255,255,255,.13);
+  border-radius:19px;background:rgba(255,255,255,.055);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:inset 0 1px rgba(255,255,255,.17),0 12px 35px rgba(0,0,0,.13);
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.tsr-card::before {
+  content:"";position:absolute;left:12%;right:12%;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#c4b5fd,#67e8f9,transparent);
+  opacity:.8;
+}
+.tsr-card:hover {
+  transform:translateY(-6px);
+  border-color:rgba(167,139,250,.4);
+  box-shadow:inset 0 1px rgba(255,255,255,.2),0 17px 40px rgba(0,0,0,.23),0 0 25px rgba(139,92,246,.10);
+}
+.tsr-thumb {
+  position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;
+  border-radius:12px;
+  background:radial-gradient(circle at 25% 25%,rgba(167,139,250,.45),transparent 40%),linear-gradient(130deg,#20213e,#102b3a 60%,#15372f);
+}
+.tsr-thumb img {width:100%;height:100%;display:block;object-fit:cover}
+.tsr-thumb-fallback {
+  position:absolute;inset:0;display:grid;place-items:center;
+  color:rgba(255,255,255,.85);font-size:30px;font-weight:950;letter-spacing:3px;
+}
+.tsr-thumb img:not([src=""]) {position:relative;z-index:1}
+.tsr-badges {display:flex;justify-content:space-between;align-items:center;gap:8px;margin:13px 2px 0;}
+.tsr-category {
+  max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:6px 9px;border-radius:7px;
+  color:#c9bdff;background:rgba(167,139,250,.14);
+  font-size:9px;font-weight:800;
+}
+.tsr-status {font-size:9px;font-weight:800;color:#86f0c3;white-space:nowrap;}
+.tsr-status.key {color:#ffcc8b}
+.tsr-card h3 {margin:14px 2px 5px;font-size:17px;line-height:1.3;font-weight:850;color:#fff;overflow-wrap:anywhere;}
+.tsr-version {margin:0 2px;color:#9ca6bb;font-size:10px}
+.tsr-meta {
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin:16px 2px 13px;padding:12px 0;
+  border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);
+}
+.tsr-meta small {display:block;color:#8791a8;font-size:8px;letter-spacing:1px;margin-bottom:5px}
+.tsr-meta strong {display:block;color:#d5dbea;font-size:10px;font-weight:650;overflow-wrap:anywhere;}
+.tsr-updated {margin:0 2px 13px;color:#8f9ab0;font-size:9px}
+.tsr-actions {display:flex;gap:8px}
+.tsr-btn {
+  flex:1;min-width:0;min-height:39px;display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:9px 7px;border:1px solid rgba(255,255,255,.15);border-radius:9px;
+  background:rgba(255,255,255,.06);color:#e4e7f2;font-size:10px;font-weight:850;
+  cursor:pointer;text-align:center;transition:.2s;
+}
+.tsr-btn:hover {border-color:rgba(103,232,249,.5);background:rgba(103,232,249,.09)}
+.tsr-btn.primary {
+  border:0;color:#101222;background:linear-gradient(105deg,#c4b5fd,#67e8f9);
+  box-shadow:0 5px 18px rgba(103,232,249,.13);
+}
+.tsr-btn.primary:hover {filter:brightness(1.12);transform:translateY(-1px)}
+.tsr-btn:disabled {opacity:.4;cursor:not-allowed}
+.tsr-btn.copied {border-color:#6ee7b7;color:#6ee7b7;animation:tsr-pop .3s}
+@keyframes tsr-pop {50%{transform:scale(.95)}}
+.tsr-empty {padding:55px 10px;text-align:center}
+.tsr-empty[hidden] {display:none}
+.tsr-empty div {font-size:35px;color:#c4b5fd}
+.tsr-empty strong {display:block;color:white;margin:10px 0}
+.tsr-empty p {font-size:12px;color:#9ca6bb}
+.tsr-footer {
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
+  color:#8993a8;font-size:8px;letter-spacing:1.2px;
+}
+.tsr-toast {
+  position:fixed;z-index:999999;left:50%;bottom:25px;
+  display:flex;align-items:center;gap:9px;padding:12px 17px;
+  border:1px solid rgba(110,231,183,.35);border-radius:12px;
+  background:rgba(12,25,27,.94);color:#d7ffed;font-size:12px;font-weight:750;
+  box-shadow:0 10px 35px rgba(0,0,0,.3);backdrop-filter:blur(18px);
+  opacity:0;transform:translate(-50%,15px);pointer-events:none;transition:.25s;
+}
+.tsr-toast.show {opacity:1;transform:translate(-50%,0)}
+.tsr-toast-icon {width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:rgba(110,231,183,.18);color:#6ee7b7;}
+@media(max-width:850px) {.tsr-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px) {
+  .tsr-hub {padding:16px 12px;border-radius:19px}
+  .tsr-hero {padding:50px 0 42px}
+  .tsr-hero h1 {letter-spacing:-2px}
+  .tsr-hero p {font-size:11px}
+  .tsr-search-hint {display:none}
+  .tsr-grid {grid-template-columns:1fr;gap:13px}
+  .tsr-card {padding:12px}
+  .tsr-section-heading {align-items:start;flex-direction:column}
+  .tsr-hero-stats {gap:30px}
+  .tsr-online {font-size:8px;padding:7px 8px}
+  .tsr-footer {font-size:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .tsr-hub *, .tsr-hub *::before, .tsr-hub *::after {animation:none!important;transition:none!important;}
+}
+</style>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.getElementById("tsr-hub");
+  if (!root || root.dataset.ready === "1") return;
+  root.dataset.ready = "1";
+
+  const scripts = [
+    {
+      title: "Blox Fruits Ultimate",
+      image: "https://placehold.co/960x540/252044/ffffff?text=BLOX+FRUITS",
+      category: "Blox Fruits",
+      game: "Blox Fruits",
+      executor: "Mobile / PC",
+      keyStatus: "No Key",
+      version: "1.0.0",
+      updatedAt: "2026-12-26",
+      loadstring: 'loadstring(game:HttpGet("https://example.com/blox-fruits.lua"))()',
+      scriptUrl: "https://example.com/blox-fruits.lua",
+      unlockUrl: "https://example.com/blox-fruits-unlock"
+    }
+  ];
+
+  const grid = root.querySelector(".tsr-grid");
+  const filters = root.querySelector(".tsr-filters");
+  const search = root.querySelector(".tsr-search");
+  const empty = root.querySelector(".tsr-empty");
+  const toast = root.querySelector(".tsr-toast");
+  const toastText = root.querySelector(".tsr-toast-text");
+  let activeCategory = "All";
+  let toastTimeout;
+
+  const safe = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const getCategory = item => item.category || item.game || "Other";
+  const categories = [...new Set(scripts.map(getCategory))].sort();
+
+  root.querySelector(".tsr-total").textContent = scripts.length;
+  root.querySelector(".tsr-game-total").textContent = categories.length;
+  root.querySelector(".tsr-year").textContent = new Date().getFullYear();
+
+  function buildFilters() {
+    filters.innerHTML = ["All", ...categories].map(c =>
+      `<button type="button" class="tsr-filter ${activeCategory === c ? "active" : ""}" data-category="${safe(c)}">${safe(c)}</button>`
+    ).join("");
+  }
+
+  function render() {
+    const keyword = search.value.trim().toLowerCase();
+    const results = scripts.filter(item => {
+      const cat = getCategory(item);
+      return (activeCategory === "All" || cat === activeCategory) &&
+        (String(item.title || "").toLowerCase().includes(keyword) ||
+         String(item.game || "").toLowerCase().includes(keyword) ||
+         cat.toLowerCase().includes(keyword));
+    });
+
+    root.querySelector(".tsr-count").textContent = `${results.length} RESULTS`;
+    empty.hidden = results.length > 0;
+
+    grid.innerHTML = results.map((item, i) => {
+      const cat = getCategory(item);
+      const isKey = !String(item.keyStatus).toLowerCase().includes("no key");
+      const dest = item.unlockUrl || item.scriptUrl || "";
+      const initial = String(item.title || "SCRIPT").slice(0, 3).toUpperCase();
+      return `
+        <article class="tsr-card">
+          <div class="tsr-thumb">
+            <div class="tsr-thumb-fallback">${safe(initial)}</div>
+            ${item.image ? `<img src="${safe(item.image)}" alt="${safe(item.title)} thumbnail" loading="lazy" referrerpolicy="no-referrer">` : ""}
+          </div>
+          <div class="tsr-badges">
+            <span class="tsr-category">${safe(cat)}</span>
+            <span class="tsr-status ${isKey ? "key" : ""}">● ${safe(item.keyStatus || "Unknown")}</span>
+          </div>
+          <h3>${safe(item.title)}</h3>
+          <div class="tsr-version">VERSION ${safe(item.version || "-")}</div>
+          <div class="tsr-meta">
+            <div><small>EXECUTOR</small><strong>${safe(item.executor || "-")}</strong></div>
+            <div><small>UPDATED</small><strong>${safe(item.updatedAt || "-")}</strong></div>
+          </div>
+          <div class="tsr-updated">SCRIPT #${String(i + 1).padStart(3,"0")}</div>
+          <div class="tsr-actions">
+            ${item.loadstring ? `<button type="button" class="tsr-btn" data-copy-index="${scripts.indexOf(item)}">COPY</button>` : ""}
+            ${dest ? `<a class="tsr-btn primary" href="${safe(dest)}" target="_blank" rel="noopener noreferrer">${item.unlockUrl ? "UNLOCK" : "GET SCRIPT"} ↗</a>` : `<button type="button" class="tsr-btn primary" disabled>UNAVAILABLE</button>`}
+          </div>
+        </article>`;
+    }).join("");
+
+    grid.querySelectorAll(".tsr-thumb img").forEach(img => img.addEventListener("error", () => img.remove(), {once:true}));
+  }
+
+  function notify(msg) {
+    toastText.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove("show"), 2000);
+  }
+
+  async function copyScript(val, btn) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(val);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = val; ta.style.position = "fixed"; ta.style.opacity = "0";
+        root.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      btn.classList.add("copied"); btn.textContent = "✓ COPIED";
+      notify("Script berhasil disalin!");
+      setTimeout(() => { btn.classList.remove("copied"); btn.textContent = "COPY"; }, 1600);
+    } catch { notify("Gagal menyalin script."); }
+  }
+
+  filters.addEventListener("click", e => {
+    const btn = e.target.closest("[data-category]");
+    if (!btn) return;
+    activeCategory = btn.dataset.category;
+    buildFilters(); render();
+  });
+  search.addEventListener("input", render);
+  grid.addEventListener("click", e => {
+    const btn = e.target.closest("[data-copy-index]");
+    if (!btn) return;
+    const item = scripts[Number(btn.dataset.copyIndex)];
+    if (item && item.loadstring) copyScript(item.loadstring, btn);
+  });
+
+  buildFilters(); render();
+})();
+</script>
+</body>
+</html>
